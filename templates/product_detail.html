@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{product.name}}</title>
+</head>
+<body>
+    <h1>{{product.name}}</h1>
+    <p>{{product.description}}</p>
+    <p>{{product.price}}</p>
+
+    <h2>Створити відгук</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit"> Надіслати відгук</button>
+    </form>
+
+    <h2>Відгуки</h2>
+    {% for review in reviews%}
+        <div style="border:1px solid #ccc; margin:10px; padding:10px;">
+            <strong>{{review.author}}</strong>(Рейтинг:{{review.raiting}})<br>
+            {{review.text}}
+        </div>
+    {%empty%}
+        <p>Відгуків немає</p>
+    {%endfor%}
+
+</body>
+</html>
